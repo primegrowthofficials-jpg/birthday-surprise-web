@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Royal Birthday Surprise</title>
+<style>
+:root{--pink:#f7c5d8;--rose:#b84f78;--deep:#5b2341;--gold:#d8b56d;--cream:#fff8f7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--deep);background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#fff0f5,#f7d8e5 48%,#ead2e7);background-size:34px 34px,auto;display:flex;align-items:center;justify-content:center;padding:22px;overflow-x:hidden}
+.shell{width:min(900px,100%);min-height:620px;position:relative;border:1px solid #d9b878;border-radius:28px;padding:clamp(22px,5vw,55px);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,246,249,.91));box-shadow:0 24px 70px #783b5a2b,inset 0 0 0 7px #fff9,inset 0 0 0 9px #d9b87866;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.shell:before,.shell:after{content:"✦";position:absolute;color:var(--gold);font-size:28px}.shell:before{top:22px;left:25px}.shell:after{right:25px;bottom:20px}
+.page{display:none;width:100%;animation:appear .65s ease both}.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.kicker{letter-spacing:4px;text-transform:uppercase;color:#b77b91;font:12px Arial,sans-serif;margin-bottom:18px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.08;margin:10px 0 20px;color:#873b5d;font-weight:normal}
+h2{font-size:clamp(30px,5vw,48px);font-weight:normal;color:#873b5d;margin:8px 0 18px}
+p{font-size:clamp(17px,2.5vw,21px);line-height:1.8;max-width:650px;margin:12px auto}
+.ornament{font-size:48px;margin:12px}
+.rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
+button{border:1px solid #c79b61;background:linear-gradient(135deg,#8b3d60,#b75b7b);color:white;border-radius:30px;padding:14px 27px;font-size:15px;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 18px #8b3d6030;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid #d8b56d;outline-offset:4px}
+.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+button.secondary{background:#fff;color:#8b3d60}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:26px}
+.dot{width:8px;height:8px;border-radius:50%;background:#e7c2d0}.dot.on{background:#9e4d6c;transform:scale(1.3)}
+.letter{background:#fffaf8;border:1px solid #ead5c0;border-radius:18px;padding:24px 26px;max-width:650px;margin:18px auto;box-shadow:0 8px 25px #783b5a12}
+.cake{font-size:90px;filter:drop-shadow(0 8px 8px #8b3d6020);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.final{font-size:clamp(42px,8vw,76px);color:#a64d70}
+.small{font:13px Arial,sans-serif;color:#a7778b;margin-top:15px}
+.confetti{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+@media(max-width:520px){body{padding:12px}.shell{min-height:calc(100vh - 24px);padding:45px 20px 30px}.nav button{padding:12px 20px}}
+</style>
+</head>
+<body>
+<main class="shell" aria-live="polite">
+  <section class="page active" id="page1">
+    <div class="kicker">A little surprise, made with love</div>
+    <div class="ornament">👑 ✨ 🌷</div>
+    <h1>A Royal Birthday Surprise</h1>
+    <div class="rule"></div>
+    <p>Today is not an ordinary day. It is a day to celebrate a beautiful soul and all the happiness they bring into the world.</p>
+    <p>So take a deep breath, smile, and let this little surprise begin.</p>
+    <div class="nav"><button onclick="goToPage(2)">Open Your Surprise ✨</button></div>
+  </section>
+
+  <section class="page" id="page2">
+    <div class="kicker">A day made for you</div>
+    <div class="ornament">🎈 🎀 🎈</div>
+    <h2>Happiest Birthday!</h2>
+    <p>May your days be filled with genuine smiles, peaceful moments, exciting opportunities, and people who make your heart feel at home.</p>
+    <p>May every new chapter bring you closer to the dreams you keep quietly wishing for.</p>
+    <div class="rule"></div>
+    <p><strong>You deserve all the lovely things life has to offer.</strong></p>
+    <div class="nav">
+      <button class="secondary" onclick="goToPage(1)">Previous</button>
+      <button onclick="goToPage(3)">A Little Note 💌</button>
+    </div>
+  </section>
+
+  <section class="page" id="page3">
+    <div class="kicker">Just a little heartfelt note</div>
+    <div class="ornament">💌 🌸</div>
+    <h2>Words from the heart</h2>
+    <div class="letter">
+      <p>Never forget how special your presence can be. Keep your kind heart, keep believing in yourself, and never let a difficult day make you doubt your worth.</p>
+      <p>May you always find reasons to laugh, courage to begin again, and magic in the little things.</p>
+      <p>Keep shining in your own beautiful way. ✨</p>
+    </div>
+    <div class="nav">
+      <button class="secondary" onclick="goToPage(2)">Previous</button>
+      <button onclick="goToPage(4)">One More Surprise 🎂</button>
+    </div>
+  </section>
+
+  <section class="page" id="page4">
+    <div class="kicker">Make a wish</div>
+    <div class="cake">🎂</div>
+    <h2>Close your eyes...</h2>
+    <p>Think of one beautiful wish. The kind that makes your heart smile.</p>
+    <p>Now imagine blowing out the candles and stepping into a year full of new memories, growth, love, and laughter.</p>
+    <div class="nav">
+      <button class="secondary" onclick="goToPage(3)">Previous</button>
+      <button onclick="goToPage(5)">My Final Wish for You 🌟</button>
+    </div>
+  </section>
+
+  <section class="page" id="page5">
+    <div class="kicker">With warmest wishes</div>
+    <div class="ornament">🌙 ✨ 🌹</div>
+    <div class="final">Stay Blessed</div>
+    <h2>And keep smiling!</h2>
+    <p>May this year surprise you with beautiful beginnings, answered prayers, good health, success, and countless moments worth remembering.</p>
+    <p><strong>Happy Birthday once again! 💗</strong></p>
+    <div class="nav">
+      <button class="secondary" onclick="goToPage(4)">Previous</button>
+      <button onclick="goToPage(1)">See Again ♡</button>
+    </div>
+  </section>
+
+  <div class="dots" aria-label="Page progress">
+    <span class="dot on" id="dot1"></span><span class="dot" id="dot2"></span><span class="dot" id="dot3"></span><span class="dot" id="dot4"></span><span class="dot" id="dot5"></span>
+  </div>
+  <div class="small" id="counter">Page 1 of 5</div>
+</main>
+<script>
+(function(){
+  let currentPage = 1;
+  const totalPages = 5;
+  function goToPage(number) {
+    const target = Number(number);
+    if (!Number.isInteger(target) || target < 1 || target > totalPages) return;
+    for (let i = 1; i <= totalPages; i++) {
+      const page = document.getElementById('page' + i);
+      const dot = document.getElementById('dot' + i);
+      if (page) page.classList.toggle('active', i === target);
+      if (dot) dot.classList.toggle('on', i === target);
+    }
+    currentPage = target;
+    const counter = document.getElementById('counter');
+    if (counter) counter.textContent = 'Page ' + currentPage + ' of ' + totalPages;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    if (target === 5) makeConfetti();
+  }
+  function makeConfetti(){
+    const symbols = ['✦','♡','✧','🌸','✨'];
+    for(let i=0;i<24;i++){
+      const piece=document.createElement('span');
+      piece.className='confetti';
+      piece.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      piece.style.left=Math.random()*100+'vw';
+      piece.style.animationDuration=(3+Math.random()*3)+'s';
+      piece.style.fontSize=(12+Math.random()*16)+'px';
+      document.body.appendChild(piece);
+      setTimeout(()=>piece.remove(),6500);
+    }
+  }
+  window.goToPage = goToPage;
+})();
+</script>
+</body>
+</html>
